@@ -40,3 +40,11 @@ function setupTrack(name,trackId,dotsId){
 setupTrack('stories','stories-track','stories-dots');
 setupTrack('events','events-track','events-dots');
 document.querySelector('#year').textContent=new Date().getFullYear();
+// Show the sticky mobile booking CTA only after the hero CTA scrolls out of view.
+const heroBookingButton=document.querySelector('.hero-copy .btn-lime');
+if(heroBookingButton&&'IntersectionObserver' in window){
+  const bookingObserver=new IntersectionObserver(([entry])=>{
+    document.body.classList.toggle('sticky-book-visible',!entry.isIntersecting);
+  },{threshold:0.05});
+  bookingObserver.observe(heroBookingButton);
+}
